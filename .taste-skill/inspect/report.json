@@ -1,0 +1,1880 @@
+{
+ "url": "http://127.0.0.1:4173/index.html",
+ "at": "2026-12-30T12:08:43.973Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 5,
+   "filled": [
+    0.61,
+    0.77,
+    0.74,
+    0.67,
+    0.77
+   ],
+   "motion": {
+    "elements": 16,
+    "css": 3,
+    "transitions": 13,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 3825,
+     "screens": 4.3,
+     "words": 275,
+     "img": 5,
+     "video": 0,
+     "canvas": 0,
+     "svg": 2,
+     "sections": 4,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 4,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "hero.avif",
+      "wall.avif",
+      "stage.avif",
+      "hall.avif"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Hatha yoga, taught in Jaipur.",
+     "words": 5,
+     "chars": 29,
+     "lines": 2,
+     "size": 83.2,
+     "vw": 5.8,
+     "font": "Young Serif",
+     "weight": 400,
+     "tracking": -0.02,
+     "leading": 0.96,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "right",
+     "widthRatio": 0.55,
+     "top": 570,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Hatha yoga, taught in Jaipur.",
+     "words": 5,
+     "lines": 2,
+     "size": 83.2,
+     "font": "Young Serif"
+    },
+    "headings": [
+     {
+      "text": "Hatha yoga, taught in Jaipur.",
+      "words": 5,
+      "chars": 29,
+      "lines": 2,
+      "size": 83.2,
+      "vw": 5.8,
+      "font": "Young Serif",
+      "weight": 400,
+      "tracking": -0.02,
+      "leading": 0.96,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.55,
+      "top": 570,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "4.9 / 5",
+      "words": 3,
+      "chars": 7,
+      "lines": 1,
+      "size": 52,
+      "vw": 3.6,
+      "font": "Young Serif",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.26,
+      "top": 906,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Breath first, then mind.",
+      "words": 4,
+      "chars": 24,
+      "lines": 2,
+      "size": 83.2,
+      "vw": 5.8,
+      "font": "Young Serif",
+      "weight": 400,
+      "tracking": -0.02,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.55,
+      "top": 922,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Inside the institute.",
+      "words": 3,
+      "chars": 21,
+      "lines": 2,
+      "size": 52,
+      "vw": 3.6,
+      "font": "Young Serif",
+      "weight": 400,
+      "tracking": -0.02,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.34,
+      "top": 1702,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Known across Sodala as Universe Yoga.",
+      "words": 6,
+      "chars": 37,
+      "lines": 2,
+      "size": 52,
+      "vw": 3.6,
+      "font": "Young Serif",
+      "weight": 400,
+      "tracking": -0.02,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.55,
+      "top": 2796,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "+91 97999 97772",
+      "words": 3,
+      "chars": 15,
+      "lines": 1,
+      "size": 115.2,
+      "vw": 8,
+      "font": "Young Serif",
+      "weight": 400,
+      "tracking": -0.03,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.93,
+      "top": 3597,
+      "tag": "a",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 6,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Source Serif 4",
+       "share": 0.81,
+       "mono": false
+      },
+      {
+       "family": "Young Serif",
+       "share": 0.16,
+       "mono": false
+      },
+      {
+       "family": "Tiro Devanagari Sanskrit",
+       "share": 0.02,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      14,
+      17,
+      24,
+      52,
+      83,
+      115
+     ],
+     "sizeCount": 6,
+     "notLoaded": [],
+     "body": {
+      "font": "Source Serif 4",
+      "size": 17,
+      "leading": 1.58,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 19.8
+     },
+     "measureChars": 37,
+     "max": {
+      "size": 115.2,
+      "vw": 8,
+      "font": "Young Serif",
+      "text": "+91 97999 97772"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#ffffff",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#ffffff",
+       "top": 80,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#0a0a0a",
+       "top": 870,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.04
+       }
+      },
+      {
+       "color": "#f2f2f2",
+       "top": 1574,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.95
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#0a0a0a",
+       "share": 0.62
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.16
+      },
+      {
+       "color": "#d4d4d4",
+       "share": 0.11
+      },
+      {
+       "color": "#525252",
+       "share": 0.07
+      },
+      {
+       "color": "#d92b21",
+       "share": 0.04
+      }
+     ],
+     "button": {
+      "bg": "#d92b21",
+      "hsl": {
+       "h": 3,
+       "s": 0.74,
+       "l": 0.49
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 3,
+     "inHero": 2,
+     "radius": 0,
+     "height": 48,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "WhatsApp",
+      "View courses"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 4,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 5,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 1702
+      }
+     ]
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.28
+     },
+     {
+      "type": "img",
+      "ratio": 0.16
+     }
+    ],
+    "nav": {
+     "links": 8,
+     "fixed": true,
+     "height": 80,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "source serif 4",
+     "tiro devanagari sanskrit",
+     "young serif"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 3825,
+    "margins": {
+     "left": 48,
+     "right": 48
+    },
+    "sections": [
+     {
+      "sel": "section.home-hero",
+      "tag": "section",
+      "top": 80,
+      "height": 790,
+      "words": 31,
+      "media": 1,
+      "middle": 272,
+      "heading": {
+       "text": "Hatha yoga,",
+       "size": 83,
+       "tag": "h1"
+      },
+      "left": 48,
+      "right": 48,
+      "textLeft": 48,
+      "textRight": 194,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.mosaic-band",
+      "tag": "section",
+      "top": 870,
+      "height": 704,
+      "words": 33,
+      "media": 1,
+      "middle": 299,
+      "heading": {
+       "text": "Breath first,",
+       "size": 83,
+       "tag": "h2"
+      },
+      "left": 100,
+      "right": 48,
+      "textLeft": 100,
+      "textRight": 170,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapters-band",
+      "tag": "section",
+      "top": 1574,
+      "height": 1093,
+      "words": 117,
+      "media": 0,
+      "middle": 312,
+      "heading": {
+       "text": "Inside the",
+       "size": 52,
+       "tag": "h2"
+      },
+      "left": 48,
+      "right": 76,
+      "textLeft": 48,
+      "textRight": 76,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.highlight-band",
+      "tag": "section",
+      "top": 2668,
+      "height": 628,
+      "words": 45,
+      "media": 1,
+      "middle": 58,
+      "heading": {
+       "text": "Known across Sodala as Universe Yoga.",
+       "size": 52,
+       "tag": "h2"
+      },
+      "left": 48,
+      "right": 304,
+      "textLeft": 594,
+      "textRight": 304,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 3296,
+      "height": 529,
+      "words": 45,
+      "media": 0,
+      "middle": 215,
+      "heading": {
+       "text": "+91 97999 97772",
+       "size": 115,
+       "tag": "a"
+      },
+      "left": 48,
+      "right": 48,
+      "textLeft": 48,
+      "textRight": 48,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Hatha yoga, taught in Jaipur.",
+      "size": 83,
+      "top": 570,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 622,
+      "n": 10
+     },
+     {
+      "x": 48,
+      "n": 4
+     },
+     {
+      "x": 594,
+      "n": 4
+     },
+     {
+      "x": 100,
+      "n": 3
+     }
+    ],
+    "leftBlocks": 21,
+    "bodySize": 17,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0.09,
+    "voidBox": {
+     "x": 0,
+     "y": 780,
+     "w": 960,
+     "h": 120
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 5,
+   "filled": [
+    0.7,
+    0.68,
+    0.67,
+    0.71,
+    0.71
+   ],
+   "motion": {
+    "elements": 16,
+    "css": 3,
+    "transitions": 13,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 4100,
+     "screens": 4,
+     "words": 268,
+     "img": 5,
+     "video": 0,
+     "canvas": 0,
+     "svg": 2,
+     "sections": 4,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 3,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "hero.avif",
+      "stage.avif",
+      "hall.avif"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Hatha yoga, taught in Jaipur.",
+     "words": 5,
+     "chars": 29,
+     "lines": 2,
+     "size": 56.1,
+     "vw": 7.3,
+     "font": "Young Serif",
+     "weight": 400,
+     "tracking": -0.02,
+     "leading": 0.96,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.92,
+     "top": 408,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Hatha yoga, taught in Jaipur.",
+     "words": 5,
+     "lines": 2,
+     "size": 56.1,
+     "font": "Young Serif"
+    },
+    "headings": [
+     {
+      "text": "Hatha yoga, taught in Jaipur.",
+      "words": 5,
+      "chars": 29,
+      "lines": 2,
+      "size": 56.1,
+      "vw": 7.3,
+      "font": "Young Serif",
+      "weight": 400,
+      "tracking": -0.02,
+      "leading": 0.96,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 408,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Breath first, then mind.",
+      "words": 4,
+      "chars": 24,
+      "lines": 2,
+      "size": 56.1,
+      "vw": 7.3,
+      "font": "Young Serif",
+      "weight": 400,
+      "tracking": -0.02,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.84,
+      "top": 817,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "4.9 / 5",
+      "words": 3,
+      "chars": 7,
+      "lines": 1,
+      "size": 39.3,
+      "vw": 5.1,
+      "font": "Young Serif",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.39,
+      "top": 1074,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Inside the institute.",
+      "words": 3,
+      "chars": 21,
+      "lines": 2,
+      "size": 39.3,
+      "vw": 5.1,
+      "font": "Young Serif",
+      "weight": 400,
+      "tracking": -0.02,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 1544,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Known across Sodala as Universe Yoga.",
+      "words": 6,
+      "chars": 37,
+      "lines": 2,
+      "size": 39.3,
+      "vw": 5.1,
+      "font": "Young Serif",
+      "weight": 400,
+      "tracking": -0.02,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 3293,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "+91 97999 97772",
+      "words": 3,
+      "chars": 15,
+      "lines": 1,
+      "size": 63,
+      "vw": 8.2,
+      "font": "Young Serif",
+      "weight": 400,
+      "tracking": -0.03,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 3940,
+      "tag": "a",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 6,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Source Serif 4",
+       "share": 0.81,
+       "mono": false
+      },
+      {
+       "family": "Young Serif",
+       "share": 0.17,
+       "mono": false
+      },
+      {
+       "family": "Tiro Devanagari Sanskrit",
+       "share": 0.03,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      14,
+      15,
+      17,
+      24,
+      39,
+      56,
+      63
+     ],
+     "sizeCount": 7,
+     "notLoaded": [],
+     "body": {
+      "font": "Source Serif 4",
+      "size": 17,
+      "leading": 1.58,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 19.8
+     },
+     "measureChars": 37,
+     "max": {
+      "size": 63,
+      "vw": 8.2,
+      "font": "Young Serif",
+      "text": "+91 97999 97772"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#ffffff",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#ffffff",
+       "top": 80,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#f2f2f2",
+       "top": 1472,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.95
+       }
+      },
+      {
+       "color": "#0a0a0a",
+       "top": 3712,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.04
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#0a0a0a",
+       "share": 0.62
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.16
+      },
+      {
+       "color": "#d4d4d4",
+       "share": 0.11
+      },
+      {
+       "color": "#525252",
+       "share": 0.07
+      },
+      {
+       "color": "#d92b21",
+       "share": 0.04
+      }
+     ],
+     "button": {
+      "bg": "#d92b21",
+      "hsl": {
+       "h": 3,
+       "s": 0.74,
+       "l": 0.49
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 2,
+     "inHero": 1,
+     "radius": 0,
+     "height": 48,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "View courses"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 3,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.28
+     }
+    ],
+    "nav": {
+     "links": 1,
+     "fixed": true,
+     "height": 80,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "source serif 4",
+     "tiro devanagari sanskrit",
+     "young serif"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 4100,
+    "margins": {
+     "left": 31,
+     "right": 31
+    },
+    "sections": [
+     {
+      "sel": "section.home-hero",
+      "tag": "section",
+      "top": 80,
+      "height": 706,
+      "words": 31,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Hatha yoga,",
+       "size": 56,
+       "tag": "h1"
+      },
+      "left": 31,
+      "right": 298,
+      "textLeft": 31,
+      "textRight": 298,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.mosaic-band",
+      "tag": "section",
+      "top": 786,
+      "height": 686,
+      "words": 33,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Breath first,",
+       "size": 56,
+       "tag": "h2"
+      },
+      "left": 54,
+      "right": 31,
+      "textLeft": 54,
+      "textRight": 156,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapters-band",
+      "tag": "section",
+      "top": 1472,
+      "height": 1189,
+      "words": 117,
+      "media": 0,
+      "middle": 114,
+      "heading": {
+       "text": "Inside the",
+       "size": 39,
+       "tag": "h2"
+      },
+      "left": 31,
+      "right": 59,
+      "textLeft": 31,
+      "textRight": 59,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.highlight-band",
+      "tag": "section",
+      "top": 2661,
+      "height": 1051,
+      "words": 45,
+      "media": 1,
+      "middle": 0,
+      "heading": null,
+      "left": 31,
+      "right": 31,
+      "textLeft": 31,
+      "textRight": 309,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 3712,
+      "height": 388,
+      "words": 45,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "+91 97999 97772",
+       "size": 63,
+       "tag": "a"
+      },
+      "left": 31,
+      "right": 31,
+      "textLeft": 31,
+      "textRight": 31,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Hatha yoga, taught in Jaipur.",
+      "size": 56,
+      "top": 408,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 59,
+      "n": 13
+     },
+     {
+      "x": 31,
+      "n": 8
+     }
+    ],
+    "leftBlocks": 21,
+    "bodySize": 17,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 5,
+   "filled": [
+    0.75,
+    0.74,
+    0.62,
+    0.63,
+    0.74
+   ],
+   "motion": {
+    "elements": 16,
+    "css": 3,
+    "transitions": 13,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 3938,
+     "screens": 4.7,
+     "words": 268,
+     "img": 5,
+     "video": 0,
+     "canvas": 0,
+     "svg": 2,
+     "sections": 4,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 3,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "hero.avif",
+      "stage.avif",
+      "hall.avif"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Hatha yoga, taught in Jaipur.",
+     "words": 5,
+     "chars": 29,
+     "lines": 2,
+     "size": 42.4,
+     "vw": 10.9,
+     "font": "Young Serif",
+     "weight": 400,
+     "tracking": -0.02,
+     "leading": 0.96,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.9,
+     "top": 395,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Hatha yoga, taught in Jaipur.",
+     "words": 5,
+     "lines": 2,
+     "size": 42.4,
+     "font": "Young Serif"
+    },
+    "headings": [
+     {
+      "text": "Hatha yoga, taught in Jaipur.",
+      "words": 5,
+      "chars": 29,
+      "lines": 2,
+      "size": 42.4,
+      "vw": 10.9,
+      "font": "Young Serif",
+      "weight": 400,
+      "tracking": -0.02,
+      "leading": 0.96,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 395,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Breath first, then mind.",
+      "words": 4,
+      "chars": 24,
+      "lines": 2,
+      "size": 42.4,
+      "vw": 10.9,
+      "font": "Young Serif",
+      "weight": 400,
+      "tracking": -0.02,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.75,
+      "top": 775,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "चले वाते चलं चित्तं निश्चले निश्चलं भवेत्",
+      "words": 7,
+      "chars": 41,
+      "lines": 2,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Tiro Devanagari Sanskrit",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.58,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.75,
+      "top": 879,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "4.9 / 5",
+      "words": 3,
+      "chars": 7,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Young Serif",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.33,
+      "top": 1067,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "Inside the institute.",
+      "words": 3,
+      "chars": 21,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Young Serif",
+      "weight": 400,
+      "tracking": -0.02,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 1360,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Courses and syllabus",
+      "words": 3,
+      "chars": 20,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Young Serif",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.75,
+      "top": 1570,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Daily classes",
+      "words": 2,
+      "chars": 13,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Young Serif",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.75,
+      "top": 1804,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "About the yogshala",
+      "words": 3,
+      "chars": 18,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Young Serif",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.75,
+      "top": 2038,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Photo gallery",
+      "words": 2,
+      "chars": 13,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Young Serif",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.75,
+      "top": 2299,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Visit and contact",
+      "words": 3,
+      "chars": 17,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Young Serif",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.75,
+      "top": 2533,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Known across Sodala as Universe Yoga.",
+      "words": 6,
+      "chars": 37,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Young Serif",
+      "weight": 400,
+      "tracking": -0.02,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 3142,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "+91 97999 97772",
+      "words": 3,
+      "chars": 15,
+      "lines": 1,
+      "size": 33.6,
+      "vw": 8.6,
+      "font": "Young Serif",
+      "weight": 400,
+      "tracking": -0.03,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 3774,
+      "tag": "a",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 12,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 1,
+     "centered": 0,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Source Serif 4",
+       "share": 0.81,
+       "mono": false
+      },
+      {
+       "family": "Young Serif",
+       "share": 0.17,
+       "mono": false
+      },
+      {
+       "family": "Tiro Devanagari Sanskrit",
+       "share": 0.03,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      14,
+      15,
+      17,
+      19,
+      24,
+      32,
+      34,
+      42
+     ],
+     "sizeCount": 8,
+     "notLoaded": [],
+     "body": {
+      "font": "Source Serif 4",
+      "size": 17,
+      "leading": 1.58,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 19.8
+     },
+     "measureChars": 36,
+     "max": {
+      "size": 42.4,
+      "vw": 10.9,
+      "font": "Young Serif",
+      "text": "Hatha yoga,"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#ffffff",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#ffffff",
+       "top": 80,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#f2f2f2",
+       "top": 80,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.95
+       }
+      },
+      {
+       "color": "#0a0a0a",
+       "top": 747,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.04
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#0a0a0a",
+       "share": 0.62
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.16
+      },
+      {
+       "color": "#d4d4d4",
+       "share": 0.11
+      },
+      {
+       "color": "#525252",
+       "share": 0.07
+      },
+      {
+       "color": "#d92b21",
+       "share": 0.04
+      }
+     ],
+     "button": {
+      "bg": "#d92b21",
+      "hsl": {
+       "h": 3,
+       "s": 0.74,
+       "l": 0.49
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 2,
+     "inHero": 1,
+     "radius": 0,
+     "height": 48,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "View courses"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 2,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 5,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 1546
+      }
+     ]
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.31
+     }
+    ],
+    "nav": {
+     "links": 1,
+     "fixed": true,
+     "height": 80,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "source serif 4",
+     "tiro devanagari sanskrit",
+     "young serif"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 3938,
+    "margins": {
+     "left": 20,
+     "right": 20
+    },
+    "sections": [
+     {
+      "sel": "section.home-hero",
+      "tag": "section",
+      "top": 80,
+      "height": 667,
+      "words": 31,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Hatha yoga,",
+       "size": 42,
+       "tag": "h1"
+      },
+      "left": 18,
+      "right": 18,
+      "textLeft": 20,
+      "textRight": 38,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.mosaic-band",
+      "tag": "section",
+      "top": 747,
+      "height": 541,
+      "words": 33,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Breath first,",
+       "size": 42,
+       "tag": "h2"
+      },
+      "left": 42,
+      "right": 20,
+      "textLeft": 42,
+      "textRight": 67,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapters-band",
+      "tag": "section",
+      "top": 1288,
+      "height": 1496,
+      "words": 117,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Inside the",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 49,
+      "textLeft": 20,
+      "textRight": 49,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.highlight-band",
+      "tag": "section",
+      "top": 2784,
+      "height": 735,
+      "words": 45,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Known across Sodala as Universe Yoga.",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 26,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 3519,
+      "height": 419,
+      "words": 45,
+      "media": 0,
+      "middle": 2,
+      "heading": {
+       "text": "+91 97999 97772",
+       "size": 34,
+       "tag": "a"
+      },
+      "left": 20,
+      "right": 32,
+      "textLeft": 20,
+      "textRight": 32,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Hatha yoga, taught in Jaipur.",
+      "size": 42,
+      "top": 395,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 48,
+      "n": 13
+     },
+     {
+      "x": 20,
+      "n": 8
+     }
+    ],
+    "leftBlocks": 21,
+    "bodySize": 17,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "WARN",
+   "id": "font-count",
+   "width": 1440,
+   "message": "3 typefaces in use (Source Serif 4, Young Serif, Tiro Devanagari Sanskrit).",
+   "fix": "Two at most.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "C:\\Users\\Shadow\\IdeaProjects\\yoga\\.taste-skill\\inspect\\desktop-fold.jpg",
+   "pages": [
+    "C:\\Users\\Shadow\\IdeaProjects\\yoga\\.taste-skill\\inspect\\desktop-page-01.jpg",
+    "C:\\Users\\Shadow\\IdeaProjects\\yoga\\.taste-skill\\inspect\\desktop-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "C:\\Users\\Shadow\\IdeaProjects\\yoga\\.taste-skill\\inspect\\tablet-fold.jpg",
+   "pages": [
+    "C:\\Users\\Shadow\\IdeaProjects\\yoga\\.taste-skill\\inspect\\tablet-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "C:\\Users\\Shadow\\IdeaProjects\\yoga\\.taste-skill\\inspect\\mobile-fold.jpg",
+   "pages": [
+    "C:\\Users\\Shadow\\IdeaProjects\\yoga\\.taste-skill\\inspect\\mobile-page-01.jpg"
+   ],
+   "film": []
+  }
+ ]
+}
