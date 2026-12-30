@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import Courses from './pages/Courses';
@@ -7,6 +8,9 @@ import Classes from './pages/Classes';
 import About from './pages/About';
 import Gallery from './pages/Gallery';
 import Contact from './pages/Contact';
+import Login from './pages/Login';
+import Signup from './pages/Signup';
+import Portal from './pages/Portal';
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -27,7 +31,7 @@ function ScrollManager() {
 
 export default function App() {
   return (
-    <>
+    <AuthProvider>
       <ScrollManager />
       <Layout>
         <Routes>
@@ -37,9 +41,12 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/portal" element={<Portal />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </Layout>
-    </>
+    </AuthProvider>
   );
 }

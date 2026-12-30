@@ -5,8 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "server": "node server/server.mjs",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "start": "node server/server.mjs",
+    "issue-cert": "node server/issue-certificate.mjs"
   },
   "devDependencies": {
     "@vitejs/devtools": "^0.9.2",

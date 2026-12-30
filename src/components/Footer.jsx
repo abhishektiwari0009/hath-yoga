@@ -41,6 +41,8 @@ export default function Footer() {
             <li><Link to="/about">About &amp; Acharya</Link></li>
             <li><Link to="/gallery">Photo Gallery</Link></li>
             <li><Link to="/contact">Contact &amp; Enquiry</Link></li>
+            <li><Link to="/login">Member Login &amp; Certificates</Link></li>
+            <li><Link to="/signup">Member Sign Up</Link></li>
           </ul>
         </div>
 

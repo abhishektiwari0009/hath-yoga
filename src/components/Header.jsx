@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { NAV_LINKS, PHONE_DISPLAY, PHONE_RAW, waUrl } from '../data/siteData';
+import { useAuth } from '../context/AuthContext';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const { user } = useAuth();
 
   useEffect(() => {
     const onKey = (e) => {
@@ -110,6 +112,22 @@ export default function Header() {
               {item.label}
             </NavLink>
           ))}
+          <div className="nav-portal-links">
+            {user ? (
+              <NavLink to="/portal" onClick={() => setOpen(false)}>
+                My Certificates
+              </NavLink>
+            ) : (
+              <>
+                <NavLink to="/login" onClick={() => setOpen(false)}>
+                  Member Login
+                </NavLink>
+                <NavLink to="/signup" onClick={() => setOpen(false)}>
+                  Sign Up
+                </NavLink>
+              </>
+            )}
+          </div>
           <a
             className="nav-mobile-cta"
             href={waUrl('Namaste, I would like to know more about NIHY Jaipur.')}

@@ -161,6 +161,7 @@ export default function Home() {
                   <li><Link to="/about">Yoga Acharya &amp; Reviews <span>→</span></Link></li>
                   <li><Link to="/about#community">Volunteer &amp; Life Membership <span>→</span></Link></li>
                   <li><Link to="/gallery">Yogshala Photo Gallery <span>→</span></Link></li>
+                  <li><Link to="/portal">Download Course Certificates <span>→</span></Link></li>
                   <li><Link to="/contact">Enquiry &amp; Directions <span>→</span></Link></li>
                 </ul>
               </div>
