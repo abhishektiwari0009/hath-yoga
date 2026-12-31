@@ -212,15 +212,10 @@ export default function Signup() {
               </div>
               <div className="panel-body">
                 <p className="auth-helper">
-                  When the yogshala issues a course certificate, it is recorded in our SQLite
-                  database under your email address. As soon as you register with that email, all
-                  completed certificates appear immediately in your portal.
+                  When the yogshala uploads a course certificate, it is saved in our database under
+                  your email address. As soon as you register with that email, all completed
+                  certificates appear immediately in your portal.
                 </p>
-                <div className="info-note">
-                  <strong>Try auto-linking:</strong> Register using{' '}
-                  <span>rohan.mehta@nihyjaipur.in</span> to see his pre-issued{' '}
-                  <span>3 Months Pranayama Certificate</span> link automatically.
-                </div>
               </div>
             </div>
 

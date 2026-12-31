@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { sanitizeUser } from './db.mjs';
+import { countCertificatesForUser, sanitizeUser, toObjectId } from './db.mjs';
 
 export const SESSION_COOKIE_NAME = 'nihy_session';
 const SESSION_TTL_DAYS = 7;
@@ -25,35 +25,41 @@ export function parseCookies(cookieHeader = '') {
   return out;
 }
 
-export function createSession(db, userId) {
-  // Opportunistically remove expired sessions
-  db.prepare("DELETE FROM sessions WHERE expires_at <= datetime('now')").run();
-
+export async function createSession(db, userId) {
   const rawToken = crypto.randomBytes(32).toString('hex');
   const tokenHash = hashToken(rawToken);
-  const expiresAt = new Date(Date.now() + SESSION_TTL_DAYS * 24 * 60 * 60 * 1000)
-    .toISOString()
-    .replace('T', ' ')
-    .slice(0, 19);
+  const maxAgeSeconds = SESSION_TTL_DAYS * 24 * 60 * 60;
+  const expiresAt = new Date(Date.now() + maxAgeSeconds * 1000);
 
-  db.prepare('INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?, ?, ?)').run(
+  await db.collection('sessions').insertOne({
     tokenHash,
-    userId,
+    userId: toObjectId(userId),
     expiresAt,
-  );
+    createdAt: new Date(),
+  });
 
-  return { rawToken, maxAgeSeconds: SESSION_TTL_DAYS * 24 * 60 * 60 };
+  return { rawToken, maxAgeSeconds };
 }
 
-export function deleteSession(db, req) {
+export async function deleteSession(db, req) {
   const cookies = parseCookies(req.headers.cookie);
   const rawToken = cookies[SESSION_COOKIE_NAME];
   if (!rawToken) return;
-  db.prepare('DELETE FROM sessions WHERE token_hash = ?').run(hashToken(rawToken));
+  await db.collection('sessions').deleteOne({ tokenHash: hashToken(rawToken) });
 }
 
-export function makeSessionCookieHeader(rawToken, maxAgeSeconds) {
-  const isProd = process.env.NODE_ENV === 'production' && process.env.FORCE_SECURE_COOKIE === '1';
+function shouldUseSecureCookie(req) {
+  if (process.env.FORCE_SECURE_COOKIE === '1') return true;
+  if (process.env.FORCE_SECURE_COOKIE === '0') return false;
+  if (req?.socket?.encrypted) return true;
+  const forwardedProto = String(req?.headers?.['x-forwarded-proto'] || '')
+    .split(',')[0]
+    .trim()
+    .toLowerCase();
+  return forwardedProto === 'https';
+}
+
+export function makeSessionCookieHeader(rawToken, maxAgeSeconds, req) {
   const attrs = [
     `${SESSION_COOKIE_NAME}=${encodeURIComponent(rawToken)}`,
     'Path=/',
@@ -61,37 +67,39 @@ export function makeSessionCookieHeader(rawToken, maxAgeSeconds) {
     'SameSite=Lax',
     `Max-Age=${maxAgeSeconds}`,
   ];
-  if (isProd) attrs.push('Secure');
+  if (shouldUseSecureCookie(req)) attrs.push('Secure');
   return attrs.join('; ');
 }
 
-export function makeClearSessionCookieHeader() {
-  return `${SESSION_COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`;
+export function makeClearSessionCookieHeader(req) {
+  const attrs = [
+    `${SESSION_COOKIE_NAME}=`,
+    'Path=/',
+    'HttpOnly',
+    'SameSite=Lax',
+    'Max-Age=0',
+  ];
+  if (shouldUseSecureCookie(req)) attrs.push('Secure');
+  return attrs.join('; ');
 }
 
-export function getAuthenticatedUser(db, req) {
+export async function getAuthenticatedUser(db, req) {
   const cookies = parseCookies(req.headers.cookie);
   const rawToken = cookies[SESSION_COOKIE_NAME];
   if (!rawToken) return null;
 
-  const row = db
-    .prepare(
-      `SELECT u.id, u.full_name, u.email, u.phone, u.role, u.member_code, u.created_at
-       FROM sessions s
-       JOIN users u ON u.id = s.user_id
-       WHERE s.token_hash = ? AND s.expires_at > datetime('now')`,
-    )
-    .get(hashToken(rawToken));
+  const session = await db.collection('sessions').findOne({
+    tokenHash: hashToken(rawToken),
+    expiresAt: { $gt: new Date() },
+  });
+  if (!session) return null;
 
-  if (!row) return null;
+  const user = await db.collection('users').findOne(
+    { _id: session.userId },
+    { projection: { passwordHash: 0, passwordSalt: 0 } },
+  );
+  if (!user) return null;
 
-  const certCount = db
-    .prepare(
-      `SELECT COUNT(*) AS count
-       FROM certificates
-       WHERE user_id = ? OR LOWER(recipient_email) = LOWER(?)`,
-    )
-    .get(row.id, row.email).count;
-
-  return sanitizeUser(row, certCount);
+  const certCount = await countCertificatesForUser(db, user._id, user.email);
+  return sanitizeUser(user, certCount);
 }

@@ -114,13 +114,19 @@ export default function Header() {
           ))}
           <div className="nav-portal-links">
             {user ? (
-              <NavLink to="/portal" onClick={() => setOpen(false)}>
-                My Certificates
-              </NavLink>
+              user.role === 'admin' ? (
+                <NavLink to="/admin" onClick={() => setOpen(false)}>
+                  Admin Panel
+                </NavLink>
+              ) : (
+                <NavLink to="/portal" onClick={() => setOpen(false)}>
+                  My Certificates
+                </NavLink>
+              )
             ) : (
               <>
                 <NavLink to="/login" onClick={() => setOpen(false)}>
-                  Member Login
+                  Login
                 </NavLink>
                 <NavLink to="/signup" onClick={() => setOpen(false)}>
                   Sign Up

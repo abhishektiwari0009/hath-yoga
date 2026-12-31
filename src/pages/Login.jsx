@@ -7,7 +7,7 @@ export default function Login() {
   const { user, loading, login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const redirectTo = location.state?.from || '/portal';
+  const redirectTo = location.state?.from || null;
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -16,11 +16,11 @@ export default function Login() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    document.title = 'Member Login | National Institute of Hatha Yoga, Jaipur';
+    document.title = 'Login | National Institute of Hatha Yoga, Jaipur';
   }, []);
 
   if (!loading && user) {
-    return <Navigate to={redirectTo} replace />;
+    return <Navigate to={redirectTo || (user.role === 'admin' ? '/admin' : '/portal')} replace />;
   }
 
   const handleSubmit = async (e) => {
@@ -34,8 +34,9 @@ export default function Login() {
     setSubmitting(true);
     setError('');
     try {
-      await login({ email: trimmedEmail, password });
-      navigate(redirectTo, { replace: true });
+      const data = await login({ email: trimmedEmail, password });
+      const target = redirectTo || (data.user?.role === 'admin' ? '/admin' : '/portal');
+      navigate(target, { replace: true });
     } catch (err) {
       setError(
         err.message ||
@@ -46,12 +47,6 @@ export default function Login() {
     }
   };
 
-  const fillDemo = (demoEmail, demoPassword) => {
-    setEmail(demoEmail);
-    setPassword(demoPassword);
-    setError('');
-  };
-
   return (
     <>
       <section className="page-banner" aria-labelledby="login-title">
@@ -59,9 +54,9 @@ export default function Login() {
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <Link to="/">Home</Link>
             <span aria-hidden="true">/</span>
-            <span>Member Login</span>
+            <span>Login</span>
           </nav>
-          <h1 id="login-title">Member Login</h1>
+          <h1 id="login-title">Login</h1>
           <p>
             Sign in with your registered email to view and download official certificates for your
             completed yoga courses.
@@ -152,46 +147,6 @@ export default function Login() {
                   <li>Preview certificates with your completion date, duration, and grade</li>
                   <li>Automatic linking of past certificates registered to your email</li>
                 </ul>
-              </div>
-            </div>
-
-            <div className="panel">
-              <div className="panel-head">
-                <h3>Sample Portal Accounts</h3>
-              </div>
-              <div className="panel-body">
-                <p className="auth-helper">
-                  Use a pre-seeded account from the local SQLite database to test downloading and
-                  issuing certificates.
-                </p>
-                <div className="demo-grid">
-                  <div className="demo-row">
-                    <div>
-                      <strong>Member (2 Certificates)</strong>
-                      <span>ananya.sharma@nihyjaipur.in / Yoga@2026</span>
-                    </div>
-                    <button
-                      type="button"
-                      className="btn btn-outline btn-sm"
-                      onClick={() => fillDemo('ananya.sharma@nihyjaipur.in', 'Yoga@2026')}
-                    >
-                      Fill
-                    </button>
-                  </div>
-                  <div className="demo-row">
-                    <div>
-                      <strong>Institute Admin</strong>
-                      <span>admin@nihyjaipur.in / Admin@2026</span>
-                    </div>
-                    <button
-                      type="button"
-                      className="btn btn-outline btn-sm"
-                      onClick={() => fillDemo('admin@nihyjaipur.in', 'Admin@2026')}
-                    >
-                      Fill
-                    </button>
-                  </div>
-                </div>
               </div>
             </div>
           </aside>

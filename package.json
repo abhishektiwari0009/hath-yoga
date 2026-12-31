@@ -3,12 +3,16 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.24.0"
+  },
   "scripts": {
     "dev": "vite",
     "server": "node server/server.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "start": "node server/server.mjs",
+    "create-admin": "node server/create-admin.mjs",
     "issue-cert": "node server/issue-certificate.mjs"
   },
   "devDependencies": {
@@ -19,6 +23,8 @@
     "vite": "^8.4.5"
   },
   "dependencies": {
+    "dotenv": "^18.0.10",
+    "mongodb": "^8.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.8"

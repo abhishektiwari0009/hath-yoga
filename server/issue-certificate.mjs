@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * CLI helper to issue or attach a course certificate into the SQLite database.
+ * CLI helper to issue or attach a course certificate into the MongoDB database.
  *
  * Example:
- *   node server/issue-certificate.mjs \
- *     --name "Priya Verma" \
- *     --email "priya.verma@example.com" \
+ *   npm run issue-cert -- \
+ *     --name "Member Full Name" \
+ *     --email "member@domain.com" \
  *     --course "200 Hours Hatha Yoga TTC" \
  *     --date "2026-12-20" \
  *     --duration "200 Hours" \
@@ -13,9 +13,10 @@
  *     --code "TTC" \
  *     --file "./path/to/signed-cert.pdf"
  */
+import 'dotenv/config';
 import fs from 'node:fs';
 import path from 'node:path';
-import { openDatabase } from './db.mjs';
+import { Binary, closeDatabase, getDatabase } from './db.mjs';
 
 function parseArgs(argv) {
   const args = {};
@@ -45,7 +46,7 @@ const instructor = args.instructor?.trim() || 'Yoga Acharya Prabhakar Shrivastav
 
 if (!name || !email || !course) {
   console.error(
-    'Usage: node server/issue-certificate.mjs --name "<Name>" --email "<email>" --course "<Course>" [--date YYYY-MM-DD] [--duration "..."] [--grade "..."] [--code TTC] [--number NIHY-...] [--file path.pdf]',
+    'Usage: npm run issue-cert -- --name "<Name>" --email "<email>" --course "<Course>" [--date YYYY-MM-DD] [--duration "..."] [--grade "..."] [--code TTC] [--number NIHY-...] [--file path.pdf]',
   );
   process.exit(1);
 }
@@ -53,42 +54,60 @@ if (!name || !email || !course) {
 let fileBlob = null;
 let fileName = null;
 let fileMime = null;
+let hasFile = false;
 if (args.file) {
   const fullPath = path.resolve(args.file);
   if (!fs.existsSync(fullPath)) {
     console.error(`File not found: ${fullPath}`);
     process.exit(1);
   }
-  fileBlob = fs.readFileSync(fullPath);
+  const buf = fs.readFileSync(fullPath);
+  fileBlob = new Binary(buf);
   fileName = path.basename(fullPath);
   const ext = path.extname(fileName).toLowerCase();
   fileMime =
     ext === '.png' ? 'image/png' : ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : 'application/pdf';
+  hasFile = true;
 }
 
-const db = openDatabase();
-const user = db.prepare('SELECT id FROM users WHERE LOWER(email) = LOWER(?)').get(email);
+const db = await getDatabase();
+try {
+  const user = await db
+    .collection('users')
+    .findOne({ email }, { projection: { _id: 1, role: 1 } });
 
-db.prepare(
-  `INSERT INTO certificates (
-     certificate_number, user_id, recipient_name, recipient_email,
-     course_title, course_code, duration, completion_date, grade, instructor,
-     file_name, file_mime, file_blob
-   ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-).run(
-  certNo,
-  user ? user.id : null,
-  name,
-  email,
-  course,
-  courseCode,
-  duration,
-  date,
-  grade,
-  instructor,
-  fileName,
-  fileMime,
-  fileBlob,
-);
+  if (!user) {
+    console.error(
+      `Cannot issue certificate: ${email} is not registered in MongoDB. Ask the member to sign up first.`,
+    );
+    process.exit(1);
+  }
+  if (user.role !== 'member') {
+    console.error(
+      `Cannot issue certificate: ${email} is an administrator account, not a member account.`,
+    );
+    process.exit(1);
+  }
 
-console.log(`Issued certificate ${certNo} for ${name} <${email}> (${user ? 'linked to existing member' : 'will auto-link on sign up'}).`);
+  await db.collection('certificates').insertOne({
+    certificateNumber: certNo,
+    userId: user._id,
+    recipientName: name,
+    recipientEmail: email,
+    courseTitle: course,
+    courseCode,
+    duration,
+    completionDate: date,
+    grade,
+    instructor,
+    hasFile,
+    fileName,
+    fileMime,
+    fileBlob,
+    createdAt: new Date(),
+  });
+
+  console.log(`Issued certificate ${certNo} for ${name} <${email}> (linked to member account).`);
+} finally {
+  await closeDatabase();
+}

@@ -22,7 +22,7 @@ export default function CertificateVerifyPanel() {
     e.preventDefault();
     const trimmed = code.trim();
     if (!trimmed) {
-      setError('Enter a certificate number such as NIHY-2026-TTC-0041.');
+      setError('Please enter a certificate number.');
       setResult(null);
       return;
     }
@@ -62,7 +62,7 @@ export default function CertificateVerifyPanel() {
               <input
                 id="verify-code"
                 type="text"
-                placeholder="NIHY-2026-TTC-0041"
+                placeholder="Enter certificate number"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
               />
@@ -81,15 +81,39 @@ export default function CertificateVerifyPanel() {
 
         {result && (
           <div className="verify-result" role="status">
-            <strong>Valid Certificate Record</strong>
+            <strong>Authorized Certificate Record</strong>
             <dl>
               <div>
-                <dt>Holder</dt>
+                <dt>Member Name</dt>
                 <dd>{result.recipientName}</dd>
+              </div>
+              {result.memberCode && (
+                <div>
+                  <dt>Member ID</dt>
+                  <dd>{result.memberCode}</dd>
+                </div>
+              )}
+              {result.maskedEmail && (
+                <div>
+                  <dt>Email</dt>
+                  <dd>{result.maskedEmail}</dd>
+                </div>
+              )}
+              <div>
+                <dt>Mobile</dt>
+                <dd>{result.maskedPhone || 'Not provided'}</dd>
               </div>
               <div>
                 <dt>Course</dt>
                 <dd>{result.courseTitle}</dd>
+              </div>
+              <div>
+                <dt>Duration</dt>
+                <dd>{result.duration}</dd>
+              </div>
+              <div>
+                <dt>Grade</dt>
+                <dd>{result.grade}</dd>
               </div>
               <div>
                 <dt>Completed</dt>

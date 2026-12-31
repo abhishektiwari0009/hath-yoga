@@ -1,12 +1,27 @@
+import 'dotenv/config';
 import crypto from 'node:crypto';
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { DatabaseSync } from 'node:sqlite';
+import { Binary, MongoClient, ObjectId } from 'mongodb';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DATA_DIR = path.join(__dirname, 'data');
-export const DB_PATH = process.env.NIHY_DB_PATH || path.join(DATA_DIR, 'nihy.db');
+export const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/nihy';
+
+function resolveDbName(uri) {
+  if (process.env.MONGODB_DB_NAME && process.env.MONGODB_DB_NAME.trim()) {
+    return process.env.MONGODB_DB_NAME.trim();
+  }
+  try {
+    const parsed = new URL(uri);
+    const dbPath = parsed.pathname.replace(/^\//, '').trim();
+    if (dbPath) return dbPath;
+  } catch {
+    // ignore malformed URI here; MongoClient will raise a clear error
+  }
+  return 'nihy';
+}
+
+export const MONGODB_DB_NAME = resolveDbName(MONGODB_URI);
+
+let clientPromise = null;
+let dbPromise = null;
 
 export function hashPassword(password, salt = crypto.randomBytes(16).toString('hex')) {
   const hash = crypto.scryptSync(password, salt, 64).toString('hex');
@@ -14,193 +29,155 @@ export function hashPassword(password, salt = crypto.randomBytes(16).toString('h
 }
 
 export function verifyPassword(password, storedHash, storedSalt) {
+  if (!storedHash || !storedSalt) return false;
   const derived = crypto.scryptSync(password, storedSalt, 64);
   const expected = Buffer.from(storedHash, 'hex');
   if (derived.length !== expected.length) return false;
   return crypto.timingSafeEqual(derived, expected);
 }
 
-export function generateMemberCode(id) {
+export function toObjectId(value) {
+  if (!value) return null;
+  if (value instanceof ObjectId) return value;
+  const str = String(value);
+  if (!ObjectId.isValid(str)) return null;
+  return new ObjectId(str);
+}
+
+export function toNodeBuffer(value) {
+  if (!value) return null;
+  if (Buffer.isBuffer(value)) return value;
+  if (value instanceof Binary) {
+    return Buffer.from(value.buffer.subarray(0, value.position));
+  }
+  if (value instanceof Uint8Array) {
+    return Buffer.from(value);
+  }
+  return null;
+}
+
+export async function generateMemberCode(db) {
   const year = new Date().getFullYear();
-  return `NIHY-M-${year}-${String(id).padStart(4, '0')}`;
+  const counterId = `member_${year}`;
+  const res = await db.collection('counters').findOneAndUpdate(
+    { _id: counterId },
+    { $inc: { seq: 1 } },
+    { upsert: true, returnDocument: 'after' },
+  );
+  const seq = res?.seq || 1;
+  return `NIHY-M-${year}-${String(seq).padStart(4, '0')}`;
 }
 
-export function openDatabase(dbPath = DB_PATH) {
-  const dir = path.dirname(dbPath);
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
-  }
-
-  const db = new DatabaseSync(dbPath);
-  db.exec('PRAGMA journal_mode = WAL;');
-  db.exec('PRAGMA foreign_keys = ON;');
-
-  db.exec(`
-    CREATE TABLE IF NOT EXISTS users (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      full_name TEXT NOT NULL,
-      email TEXT NOT NULL UNIQUE COLLATE NOCASE,
-      phone TEXT DEFAULT '',
-      password_hash TEXT NOT NULL,
-      password_salt TEXT NOT NULL,
-      role TEXT NOT NULL DEFAULT 'member' CHECK (role IN ('member', 'admin')),
-      member_code TEXT UNIQUE,
-      created_at TEXT NOT NULL DEFAULT (datetime('now'))
-    );
-
-    CREATE TABLE IF NOT EXISTS sessions (
-      token_hash TEXT PRIMARY KEY,
-      user_id INTEGER NOT NULL,
-      expires_at TEXT NOT NULL,
-      created_at TEXT NOT NULL DEFAULT (datetime('now')),
-      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-    );
-
-    CREATE TABLE IF NOT EXISTS certificates (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      certificate_number TEXT NOT NULL UNIQUE,
-      user_id INTEGER,
-      recipient_name TEXT NOT NULL,
-      recipient_email TEXT NOT NULL COLLATE NOCASE,
-      course_title TEXT NOT NULL,
-      course_code TEXT NOT NULL DEFAULT 'CERT',
-      duration TEXT NOT NULL DEFAULT '3 Months',
-      completion_date TEXT NOT NULL,
-      grade TEXT NOT NULL DEFAULT 'Completed with Distinction',
-      instructor TEXT NOT NULL DEFAULT 'Yoga Acharya Prabhakar Shrivastava',
-      file_name TEXT,
-      file_mime TEXT,
-      file_blob BLOB,
-      created_at TEXT NOT NULL DEFAULT (datetime('now')),
-      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
-    );
-
-    CREATE INDEX IF NOT EXISTS idx_certificates_user_id ON certificates(user_id);
-    CREATE INDEX IF NOT EXISTS idx_certificates_email ON certificates(recipient_email);
-    CREATE INDEX IF NOT EXISTS idx_sessions_user_id ON sessions(user_id);
-  `);
-
-  seedInitialData(db);
-  return db;
+async function ensureIndexes(db) {
+  await Promise.all([
+    db.collection('users').createIndex({ email: 1 }, { unique: true }),
+    db.collection('users').createIndex({ memberCode: 1 }, { unique: true, sparse: true }),
+    db.collection('sessions').createIndex({ tokenHash: 1 }, { unique: true }),
+    db.collection('sessions').createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
+    db.collection('sessions').createIndex({ userId: 1 }),
+    db.collection('certificates').createIndex({ certificateNumber: 1 }, { unique: true }),
+    db.collection('certificates').createIndex({ userId: 1 }),
+    db.collection('certificates').createIndex({ recipientEmail: 1 }),
+    db.collection('enrollments').createIndex({ userId: 1 }),
+    db.collection('enrollments').createIndex({ createdAt: -1 }),
+  ]);
 }
 
-function seedInitialData(db) {
-  const existingUserCount = db.prepare('SELECT COUNT(*) AS count FROM users').get().count;
-  if (existingUserCount === 0) {
-    const insertUser = db.prepare(`
-      INSERT INTO users (full_name, email, phone, password_hash, password_salt, role)
-      VALUES (?, ?, ?, ?, ?, ?)
-    `);
-    const updateCode = db.prepare('UPDATE users SET member_code = ? WHERE id = ?');
+async function ensureBootstrapAdmin(db) {
+  const adminEmail = String(process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+  const adminPassword = String(process.env.ADMIN_PASSWORD || '');
+  if (!adminEmail || !adminPassword) return;
 
-    // Demo member account
-    const memberPw = hashPassword('Yoga@2026');
-    const memberRes = insertUser.run(
-      'Ananya Sharma',
-      'ananya.sharma@nihyjaipur.in',
-      '+91 98290 12345',
-      memberPw.hash,
-      memberPw.salt,
-      'member',
-    );
-    updateCode.run(generateMemberCode(Number(memberRes.lastInsertRowid)), memberRes.lastInsertRowid);
+  const adminName = String(process.env.ADMIN_NAME || 'Institute Administrator').trim();
+  const adminPhone = String(process.env.ADMIN_PHONE || '').trim();
 
-    // Demo institute admin account
-    const adminPw = hashPassword('Admin@2026');
-    const adminRes = insertUser.run(
-      'Prabhakar Shrivastava',
-      'admin@nihyjaipur.in',
-      '+91 97999 97772',
-      adminPw.hash,
-      adminPw.salt,
-      'admin',
-    );
-    updateCode.run(generateMemberCode(Number(adminRes.lastInsertRowid)), adminRes.lastInsertRowid);
+  const existing = await db.collection('users').findOne({ email: adminEmail });
+  if (existing) {
+    if (existing.role !== 'admin') {
+      await db
+        .collection('users')
+        .updateOne({ _id: existing._id }, { $set: { role: 'admin' } });
+    }
+    return;
   }
 
-  const existingCertCount = db.prepare('SELECT COUNT(*) AS count FROM certificates').get().count;
-  if (existingCertCount === 0) {
-    const member = db
-      .prepare('SELECT id, full_name, email FROM users WHERE email = ?')
-      .get('ananya.sharma@nihyjaipur.in');
-
-    const insertCert = db.prepare(`
-      INSERT INTO certificates (
-        certificate_number,
-        user_id,
-        recipient_name,
-        recipient_email,
-        course_title,
-        course_code,
-        duration,
-        completion_date,
-        grade,
-        instructor
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `);
-
-    insertCert.run(
-      'NIHY-2026-TTC-0041',
-      member ? member.id : null,
-      member ? member.full_name : 'Ananya Sharma',
-      'ananya.sharma@nihyjaipur.in',
-      '200 Hours Hatha Yoga Teacher Training Course (TTC)',
-      'TTC-200',
-      '200 Hours (Residential & Intensive)',
-      '2026-10-18',
-      'Grade A (Distinction)',
-      'Yoga Acharya Prabhakar Shrivastava',
-    );
-
-    insertCert.run(
-      'NIHY-2026-CRT-0118',
-      member ? member.id : null,
-      member ? member.full_name : 'Ananya Sharma',
-      'ananya.sharma@nihyjaipur.in',
-      '3 Months Foundation Certification in Hatha Yoga',
-      'CRT-3M',
-      '3 Months (90 Sessions)',
-      '2026-04-22',
-      'First Class with Merit',
-      'Yoga Acharya Prabhakar Shrivastava',
-    );
-
-    // Unclaimed sample certificate for testing sign-up email linking:
-    // Signing up with rohan.mehta@nihyjaipur.in automatically attaches this record.
-    insertCert.run(
-      'NIHY-2026-PRN-0079',
-      null,
-      'Rohan Mehta',
-      'rohan.mehta@nihyjaipur.in',
-      '3 Months Certification in Pranayama & Classical Hatha Yoga',
-      'PRN-3M',
-      '3 Months (75 Sessions)',
-      '2026-08-30',
-      'Completed with Distinction',
-      'Yoga Acharya Prabhakar Shrivastava',
-    );
-  }
+  const { hash, salt } = hashPassword(adminPassword);
+  const memberCode = await generateMemberCode(db);
+  await db.collection('users').insertOne({
+    fullName: adminName,
+    email: adminEmail,
+    phone: adminPhone,
+    passwordHash: hash,
+    passwordSalt: salt,
+    role: 'admin',
+    memberCode,
+    createdAt: new Date(),
+  });
+  console.log(`[NIHY] Bootstrap admin account ensured for ${adminEmail}`);
 }
 
-export function sanitizeUser(row, certCount = 0) {
-  if (!row) return null;
+export async function getDatabase() {
+  if (!dbPromise) {
+    dbPromise = (async () => {
+      const client = new MongoClient(MONGODB_URI, {
+        serverSelectionTimeoutMS: 8000,
+      });
+      clientPromise = client.connect();
+      await clientPromise;
+      const db = client.db(MONGODB_DB_NAME);
+      await ensureIndexes(db);
+      await ensureBootstrapAdmin(db);
+      return db;
+    })().catch((err) => {
+      dbPromise = null;
+      clientPromise = null;
+      throw err;
+    });
+  }
+  return dbPromise;
+}
+
+export async function closeDatabase() {
+  if (clientPromise) {
+    const client = await clientPromise;
+    await client.close();
+  }
+  clientPromise = null;
+  dbPromise = null;
+}
+
+export function sanitizeUser(doc, certCount = 0) {
+  if (!doc) return null;
   return {
-    id: row.id,
-    fullName: row.full_name,
-    email: row.email,
-    phone: row.phone || '',
-    role: row.role,
-    memberCode: row.member_code,
-    createdAt: row.created_at,
+    id: String(doc._id),
+    fullName: doc.fullName,
+    email: doc.email,
+    phone: doc.phone || '',
+    role: doc.role,
+    memberCode: doc.memberCode,
+    createdAt: doc.createdAt instanceof Date ? doc.createdAt.toISOString() : doc.createdAt,
     certificateCount: certCount,
   };
 }
 
-export function claimCertificatesForUser(db, userId, email) {
-  const result = db
-    .prepare(
-      'UPDATE certificates SET user_id = ? WHERE user_id IS NULL AND LOWER(recipient_email) = LOWER(?)',
-    )
-    .run(userId, email);
-  return Number(result.changes || 0);
+export async function claimCertificatesForUser(db, userId, email) {
+  const normalizedEmail = String(email || '').trim().toLowerCase();
+  const oid = toObjectId(userId);
+  if (!oid || !normalizedEmail) return 0;
+
+  const result = await db.collection('certificates').updateMany(
+    { userId: null, recipientEmail: normalizedEmail },
+    { $set: { userId: oid } },
+  );
+  return Number(result.modifiedCount || 0);
 }
+
+export async function countCertificatesForUser(db, userId, email) {
+  const normalizedEmail = String(email || '').trim().toLowerCase();
+  const oid = toObjectId(userId);
+  return db.collection('certificates').countDocuments({
+    $or: [{ userId: oid }, { recipientEmail: normalizedEmail }],
+  });
+}
+
+export { Binary, ObjectId };
